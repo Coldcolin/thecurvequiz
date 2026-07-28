@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Enables class-based dark mode (`.dark` on <html>) for next-themes, since
+   Tailwind v4 defaults to prefers-color-scheme-only dark mode otherwise. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #3c4653;
+  --surface: #ffffff;
+  --surface-muted: #f5f6f7;
+  --border: #e2e5e9;
+
+  /* Single primary brand color. Swap this one value to rebrand the whole
+     app (buttons, links, focus rings, selected states, progress bar). */
+  --brand: #ef9538;
+  --brand-foreground: #1e252f;
+
+  /* Track accent colors, used on the results page only. */
+  --track-frontend: #324967;
+  --track-backend: #b64720;
+  --track-design: #916f08;
+}
+
+.dark {
+  --background: #0c0e11;
+  --foreground: #f4f5f6;
+  --surface: #181c20;
+  --surface-muted: #242930;
+  --border: #39414c;
+
+  --brand: #f3af68;
+  --brand-foreground: #1a2028;
+
+  --track-frontend: #95afd0;
+  --track-backend: #f08d6b;
+  --track-design: #f7d363;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+
+  --color-track-frontend: var(--track-frontend);
+  --color-track-backend: var(--track-backend);
+  --color-track-design: var(--track-design);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background-color: var(--color-background);
+  background-image: radial-gradient(
+    ellipse 80% 50% at 50% -10%,
+    color-mix(in srgb, var(--brand) 14%, transparent),
+    transparent
+  );
+  background-repeat: no-repeat;
+  color: var(--color-foreground);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
