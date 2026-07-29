@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { connectToDatabase } from "@/lib/db";
+import "@/lib/models/Candidate";
 import { Result } from "@/lib/models/Result";
 import { ADMIN_COOKIE_NAME, verifyAdminToken } from "@/lib/admin-auth";
 import { jsonError, jsonOk } from "@/lib/api-response";
